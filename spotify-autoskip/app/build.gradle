@@ -3,6 +3,7 @@ plugins {
 }
 
 android {
+    ndkVersion "30.0.16248370"
     namespace "com.persie.spotifyskipper"
     compileSdk 37
 
