@@ -8,7 +8,9 @@ Three independent projects for Spotify playback on Android:
 
 See each project for installation and build instructions. The two autoskip projects are untested on a device.
 
-Build the Android muter with the Android SDK and Gradle installed:
+Both Android Gradle projects use AGP 9.5.3 and NDK 30.0.16248370. Use Android SDK 37, JDK 17+, and Gradle 9.6+ (9.9.4 recommended).
+
+Build the Android muter with the Android SDK and compatible Gradle installed:
 
     gradle -p spotify-muter :app:testDebugUnitTest :app:assembleDebug
 

@@ -4,8 +4,9 @@ True skip (ad gone, music resumes) by auto-firing Spotify's genuine timed
 Skip Ad signal in-process. Companion to `../spotify-muter` (no-root mute);
 this one needs LSPosed (Zygisk) + a rooted device (Magisk or KernelSU).
 
-Status: **builds; never run.** `:app:assembleDebug` succeeds with Gradle 8.14
-+ AGP 8.11.1 (checked 2026-09-25; output `app-debug.apk`, 14 KB, contains
+Status: **historical build verified; upgraded build not yet verified; never run.**
+`:app:assembleDebug` previously succeeded with Gradle 8.14 + AGP 8.11.1
+(checked 2026-09-25; output `app-debug.apk`, 14 KB, contains
 `META-INF/xposed/java_init.list` + compiled `SkipHook`). Runtime behavior is
 untested — needs a rooted device with LSPosed + Spotify 9.1.84-2205. Do not
 ship as-is.
@@ -22,12 +23,12 @@ ship as-is.
 
 Firing only at genuine readiness makes each RPC protocol-identical to a tap.
 
-## Build (needs Android SDK + Gradle + a rooted test device)
+## Build (Android SDK 37, JDK 17+, Gradle 9.6+, NDK 30.0.16248370)
 
 ```bash
 cd spotify-autoskip
-# generate a wrapper once (needs a local Gradle install), or open in Android Studio
-gradle wrapper --gradle-version 8.10
+# Use installed Gradle 9.6+ to generate a compatible wrapper, or open in Android Studio
+gradle wrapper --gradle-version 9.9.4
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
